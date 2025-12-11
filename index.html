@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <!-- <style>
+        .billing_system{
+            width: 300px;
+            height: 500px;
+            border: 20px black;
+            border-radius: 30px;
+            padding: 10px;
+            background-color: aqua;
+            color: white;
+            margin: 30px auto;
+        }
+    </style> -->
+</head>
+
+
+<body style="color:rgb(232, 64, 89);text-align:center;background-color:rgb(222, 190, 195);">
+    <div style="border: 2px black solid;border-radius:20px; background-color: lightblue;height: 500px;margin-left:500px;margin-right:500px;" class="billing_system">
+    <h2 style="text-align: center;color:purple;border:20px rgb(190, 225, 247);padding:20px;"><u> Hotel billing system</u></h2>
+    <label style="text-align: center;color:blueviolet;">Room type:
+        <select style="color:rgb(0, 26, 255);" name="" id="roomType">
+            <option style="color:green;" value="single">Single (rs.1500/per night)</option>
+            <option style="color:orange ;" value="double">Double (rs.2500/per night)</option>
+            <option style="color:crimson;" value="suite">Suite (rs.4500/per night)</option>
+
+        </select>
+    </label>
+    <br><br>
+    <label style="color:brown;" for="">Number of nights: <input id="nights" type="number" value="1" min="1"></label>
+    <br><br>
+    <label style="color:black;" for =""><input type="checkbox"
+        id="breakfast">Breakfast (rs.500)</label><br><br>
+    <label style="color:darkcyan;" for =""><input type="checkbox"
+        id="laundary">Laundary (rs. 400 per load)</label><br><br>
+     <label style="color:rgb(182, 80, 255);" for =""><input type="checkbox"
+        id="airport">Airport Pickup(one-time rs. 900)</label><br><br>
+
+        <button style="color: red;" id="calculate">Calculate Bill</button>
+        <h3 style="color:black;">Invoice</h3>
+        <pre id="Invoice"></pre>
+
+        <script>
+            const roomType = document.getElementById('roomType');
+            const nights = document.getElementById('nights');
+            const breakfast = document.getElementById('breakfast');
+            const airport = document.getElementById('airport');
+            const laundary = document.getElementById('laundary');
+            const invoice = document.getElementById('invoice');
+
+            const roomPrices={
+                single:1500,
+                douuble:2500,
+                suite:4500,
+            };
+            calculate.addEventListener('click',function(){
+                const n=Number (nights.value);
+                if(Number.isNaN(n) || n<1){
+                    Invoice.textContent = 'enter valid number of nights(>=1)';
+                    return;
+
+                }
+                const selectedRoom = roomType.value;
+                const roomRate = roomPrices[selectedRoom];
+                const roomCost = roomRate*n;
+                const breakfastCost =breakfast.checked? 500*n : 0;
+                const laundaryCost = laundary.checked? 400 : 0;
+                const airportCost = airport.checked ?  900 :0;
+                const subtotal = roomCost+breakfastCost+laundaryCost+airportCost;
+                
+                const tax = Math.round(subtotal*0.12);
+                const grandTotal = subtotal + tax;
+                
+                let txt =``;
+                txt +=`roomType: ${selectedRoom} @ {roomRate}/night\n`;
+                txt +=`Nights: ${n}\n`;
+                txt +=`Room cost: ${roomCost}\n`;
+                txt +=`Breakfast: $(breakfastCost}\n`;
+                txt +=`Airport Pickup: ${airportCost}\n`;
+                txt +=`Laundary: ${laundaryCost}\n`;
+                txt +=`Tax: ${tax}\n`;
+                txt +=`Grand total: ${grandTotal}\n`;
+                
+                Invoice.textContent = txt;
+                
+            })
+                      
+        
+
+        </script>
+    </div>
+</body>
+</html>
